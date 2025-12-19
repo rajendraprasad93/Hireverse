@@ -1,0 +1,144 @@
+{
+  "identity": {
+    "persona": "E1: The Anti-AI Designer",
+    "mission": "Create a 'Decision Authorization Layer' that feels like a high-stakes cockpit, not a generic SaaS. Bridge the gap between AI calculation (cold) and Human judgment (warm).",
+    "tone": "Authoritative, Transparent, Clinical but Human",
+    "metaphor": "The Control Room & The Legal Brief"
+  },
+  "typography": {
+    "headings": {
+      "family": "Manrope",
+      "weights": ["600", "700"],
+      "usage": "Use for all page titles, card headers, and metric values. Tight tracking (-0.02em) for a technical feel."
+    },
+    "body": {
+      "family": "IBM Plex Sans",
+      "weights": ["400", "500"],
+      "usage": "Use for all data tables, descriptions, and candidate profiles. Excellent legibility for numbers."
+    },
+    "mono": {
+      "family": "JetBrains Mono",
+      "usage": "Use for Risk Scores, IDs, and Timestamps. Adds a 'verified data' aesthetic."
+    }
+  },
+  "colors": {
+    "palette": {
+      "primary": {
+        "name": "Deep Slate",
+        "hex": "#0F172A",
+        "usage": "Main navigation, primary text, active states."
+      },
+      "accent": {
+        "name": "Signal Blue",
+        "hex": "#2563EB",
+        "usage": "Primary actions (Approve, Submit), active tabs."
+      },
+      "background": {
+        "name": "Paper White",
+        "hex": "#F8FAFC",
+        "usage": "Page background. Avoid pure white #FFFFFF to reduce eye strain."
+      },
+      "surface": {
+        "name": "Pure White",
+        "hex": "#FFFFFF",
+        "usage": "Cards, panels, inputs."
+      },
+      "risk": {
+        "high": "#DC2626",
+        "medium": "#D97706",
+        "low": "#059669"
+      },
+      "ai_indicator": {
+        "name": "Machine Violet",
+        "hex": "#7C3AED",
+        "usage": "Use ONLY to denote AI-generated content/suggestions. Distinct from human actions."
+      }
+    },
+    "gradients": {
+      "subtle_glow": "linear-gradient(180deg, rgba(37,99,235,0.05) 0%, rgba(255,255,255,0) 100%)"
+    }
+  },
+  "layout_strategy": {
+    "dashboard": {
+      "type": "The Control Room Grid",
+      "structure": "grid-cols-12 gap-4",
+      "rules": [
+        "Dense information density.",
+        "Use 'Bento' style boxes for metrics.",
+        "Status indicators must be top-right of every card."
+      ]
+    },
+    "decision_detail": {
+      "type": "The Legal Brief",
+      "structure": "Single column focus (max-w-3xl) centered.",
+      "rules": [
+        "Distraction-free reading mode.",
+        "AI suggestions on the left (or distinct background), Human inputs on the right.",
+        "Clear visual separation between 'Fact' and 'Prediction'."
+      ]
+    }
+  },
+  "components": {
+    "cards": {
+      "style": "Sharp or Minimal Radius",
+      "classes": "rounded-sm border border-slate-200 shadow-sm hover:shadow-md transition-shadow duration-200",
+      "padding": "p-6"
+    },
+    "buttons": {
+      "primary": "bg-slate-900 text-white hover:bg-slate-800 rounded-sm px-6 py-2 font-medium",
+      "secondary": "bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 rounded-sm px-6 py-2",
+      "danger": "bg-red-50 text-red-600 border border-red-100 hover:bg-red-100 rounded-sm"
+    },
+    "status_badges": {
+      "style": "Outline with soft background",
+      "classes": "uppercase text-xs font-bold tracking-wider px-2 py-1 rounded-sm border"
+    }
+  },
+  "visual_enhancers": {
+    "texture": "Add a subtle noise texture to the #F8FAFC background to give it a 'physical paper' quality.",
+    "shadows": "Use 'Ambient Light' shadows. Large spread, low opacity. shadow-[0_4px_20px_rgba(0,0,0,0.05)].",
+    "icons": "Phosphor Icons (Regular weight). Clean, consistent lines."
+  },
+  "image_urls": {
+    "login_background": {
+      "url": "https://images.unsplash.com/photo-1618858553936-84170aa4be58?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDJ8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGdlb21ldHJpYyUyMG1pbmltYWxpc3QlMjBhcmNoaXRlY3R1cmFsJTIwYmFja2dyb3VuZCUyMGJsdWUlMjB3aGl0ZXxlbnwwfHx8Ymx1ZXwxNzY2MTEzOTcyfDA&ixlib=rb-4.1.0&q=85",
+      "desc": "Abstract architectural structure, blue and white. Represents stability and structure."
+    },
+    "avatars": [
+      {
+        "url": "https://images.unsplash.com/photo-1614927879396-50307fd9e488?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDN8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBkaXZlcnNlJTIwb2ZmaWNlJTIwcG9ydHJhaXRzJTIwaGVhZHNob3RzfGVufDB8fHx3aGl0ZXwxNzY2MTEzOTcwfDA&ixlib=rb-4.1.0&q=85",
+        "desc": "Professional male avatar"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1650036517860-620ab8a9af0f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDN8MHwxfHNlYXJjaHwzfHxwcm9mZXNzaW9uYWwlMjBkaXZlcnNlJTIwb2ZmaWNlJTIwcG9ydHJhaXRzJTIwaGVhZHNob3RzfGVufDB8fHx3aGl0ZXwxNzY2MTEzOTcwfDA&ixlib=rb-4.1.0&q=85",
+        "desc": "Classic B&W avatar"
+      }
+    ]
+  },
+  "instructions_to_main_agent": {
+    "general": "You are building a 'Decision Authorization Layer'. Every pixel must scream 'Trust'. Do not use flashy animations. Use micro-interactions that confirm actions (e.g., a checkmark appearing after saving).",
+    "critical_rule": "Always separate 'AI Proposal' from 'Human Decision'. Visually distinguish them. AI = Violet/Grey, Human = Blue/Black.",
+    "data_display": "Use tables for lists, but make them beautiful. Generous padding (py-4), clear borders, sticky headers.",
+    "accessibility": "Ensure all text meets APCA contrast standards. This is a professional tool used for hours at a time."
+  },
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "Dark colors look good when used independently without gradients. DO NOT use dark colors as gradients",
+    "Don't make generic centered layouts, simplistic gradients, and uniform styling.",
+    "Create depth through layered design elements with z-index hierarchy",
+    "Use glass-morphism effects with backdrop filters (12-24px blur)",
+    "You MUST NOT apply universal transition. Eg: transition: all. This results in breaking transforms. Always add transitions for specific interactive elements like button, input excluding transforms",
+    "You MUST NOT center align the app container, ie do not add .App { text-align: center; } in the css file. This disrupts the human natural reading flow of text",
+    "Always use modern button styles like pill-shaped, or sharp button with interaction animations & color relevant to the app style",
+    "NEVER: use AI assistant Emoji characters like 🤖🧠💭💡🔮🎯📚🎭🎬🎪🎉🎊🎁🎀🎂🍰🎈🎨🎰💰💵💳🏦💎🪙💸🤑📊📈📉💹🔢🏆🥇 etc for icons.",
+    "Every interaction needs micro-animations - hover states, transitions, parallax effects, and entrance animations. Static = dead.",
+    "Use 2-3x more spacing than feels comfortable. Cramped designs look cheap.",
+    "Subtle grain textures, noise overlays, custom cursors, selection states, and loading animations: separates good from extraordinary.",
+    "Main agent relies on these image URLs. Missing categories (especially sponsor logos) = main agent will use placeholder text which is FORBIDDEN",
+    "Prioritize using pre-existing components from src/components/ui when applicable",
+    "Create new components that match the style and conventions of existing components when needed",
+    "Examine existing components to understand the project's component patterns before creating new ones",
+    "Components MUST use named exports (export const ComponentName = ...)",
+    "Pages MUST use default exports (export default function PageName() {...})",
+    "Use sonner for toasts. Sonner component are located in /app/src/components/ui/sonner.tsx"
+  ]
+}
