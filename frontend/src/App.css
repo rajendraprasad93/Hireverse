@@ -1,34 +1,131 @@
-.App-logo {
-    height: 40vmin;
-    pointer-events: none;
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono&display=swap');
+
+:root {
+  --deep-slate: #0F172A;
+  --signal-blue: #2563EB;
+  --paper-white: #F8FAFC;
+  --pure-white: #FFFFFF;
+  --risk-high: #DC2626;
+  --risk-medium: #D97706;
+  --risk-low: #059669;
+  --machine-violet: #7C3AED;
+  --slate-200: #E2E8F0;
+  --slate-700: #334155;
+  --slate-800: #1E293B;
+  --slate-900: #0F172A;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-    .App-logo {
-        animation: App-logo-spin infinite 20s linear;
-    }
+body {
+  font-family: 'IBM Plex Sans', sans-serif;
+  background-color: var(--paper-white);
+  color: var(--deep-slate);
+  margin: 0;
+  padding: 0;
 }
 
-.App-header {
-    background-color: #0f0f10;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: calc(10px + 2vmin);
-    color: white;
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
-.App-link {
-    color: #61dafb;
+.mono {
+  font-family: 'JetBrains Mono', monospace;
 }
 
-@keyframes App-logo-spin {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
+.card {
+  background: var(--pure-white);
+  border: 1px solid var(--slate-200);
+  border-radius: 2px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+  transition: box-shadow 0.2s;
+}
+
+.card:hover {
+  box-shadow: 0 6px 30px rgba(0,0,0,0.08);
+}
+
+.btn-primary {
+  background-color: var(--slate-900);
+  color: var(--pure-white);
+  border: none;
+  padding: 0.5rem 1.5rem;
+  border-radius: 2px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-primary:hover {
+  background-color: var(--slate-800);
+}
+
+.btn-secondary {
+  background-color: var(--pure-white);
+  color: var(--slate-700);
+  border: 1px solid var(--slate-200);
+  padding: 0.5rem 1.5rem;
+  border-radius: 2px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-secondary:hover {
+  background-color: var(--paper-white);
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  border-radius: 2px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 1px solid;
+}
+
+.badge-high {
+  background-color: rgba(220, 38, 38, 0.1);
+  color: var(--risk-high);
+  border-color: var(--risk-high);
+}
+
+.badge-medium {
+  background-color: rgba(217, 119, 6, 0.1);
+  color: var(--risk-medium);
+  border-color: var(--risk-medium);
+}
+
+.badge-low {
+  background-color: rgba(5, 150, 105, 0.1);
+  color: var(--risk-low);
+  border-color: var(--risk-low);
+}
+
+.badge-ai {
+  background-color: rgba(124, 58, 237, 0.1);
+  color: var(--machine-violet);
+  border-color: var(--machine-violet);
+}
+
+.input-field {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--slate-200);
+  border-radius: 2px;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 0.95rem;
+  transition: border-color 0.2s;
+}
+
+.input-field:focus {
+  outline: none;
+  border-color: var(--signal-blue);
+}
+
+textarea.input-field {
+  min-height: 100px;
+  resize: vertical;
 }
