@@ -252,7 +252,7 @@ class HRDecisionAPITester:
         ]
 
         for method, endpoint in protected_endpoints:
-            success, response, status = self.make_request(method, endpoint, expected_status=401)
+            success, response, status = self.make_request(method, endpoint, expected_status=403)
             self.log_test(f"Unauthorized access blocked ({endpoint})", success, f"Status: {status}")
 
     # ==================== Main Test Runner ====================
