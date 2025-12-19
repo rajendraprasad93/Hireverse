@@ -27,7 +27,7 @@ export default function Login() {
           full_name: fullName,
           role
         });
-        // After registration, log in
+        // Log in after registration
         const loginRes = await axios.post(`${API}/auth/login`, { email, password });
         login(loginRes.data.access_token, loginRes.data.user);
         navigate('/');
@@ -96,7 +96,6 @@ export default function Login() {
                   >
                     <option value="HR">HR Reviewer</option>
                     <option value="ADMIN">Admin / Ethics Owner</option>
-                    <option value="CANDIDATE">Candidate</option>
                   </select>
                 </div>
               </>
@@ -142,7 +141,7 @@ export default function Login() {
             </button>
           </form>
 
-          <div className="mt-6 text-center">
+          <div className="mt-6 text-center space-y-3">
             <button
               onClick={() => setIsRegister(!isRegister)}
               data-testid="toggle-mode-button"
@@ -150,6 +149,16 @@ export default function Login() {
             >
               {isRegister ? 'Already have an account? Sign in' : "Don't have an account? Register"}
             </button>
+            
+            <div className="pt-4 border-t border-slate-200">
+              <p className="text-sm text-slate-500 mb-2">Are you a candidate?</p>
+              <a
+                href="/candidate-portal"
+                className="text-blue-600 hover:underline text-sm font-medium"
+              >
+                Check your application status →
+              </a>
+            </div>
           </div>
         </div>
       </div>

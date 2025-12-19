@@ -16,22 +16,23 @@ export default function DecisionDetail() {
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
+    const loadDecision = async () => {
+      try {
+        const res = await axios.get(`${API}/decisions/${id}`);
+        setDecision(res.data);
+        if (res.data.final_decision) {
+          setFinalDecision(res.data.final_decision);
+        }
+      } catch (err) {
+        console.error('Error loading decision:', err);
+      } finally {
+        setLoading(false);
+      }
+    };
     loadDecision();
   }, [id]);
 
-  const loadDecision = async () => {
-    try {
-      const res = await axios.get(`${API}/decisions/${id}`);
-      setDecision(res.data);
-      if (res.data.final_decision) {
-        setFinalDecision(res.data.final_decision);
-      }
-    } catch (err) {
-      console.error('Error loading decision:', err);
-    } finally {
-      setLoading(false);
-    }
-  };
+
 
   const handleSubmit = async (e) => {
     e.preventDefault();

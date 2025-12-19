@@ -10,20 +10,21 @@ export default function MyQueue() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    const loadDecisions = async () => {
+      setLoading(true);
+      try {
+        const res = await axios.get(`${API}/decisions?my_queue=true&status=${filter}`);
+        setDecisions(res.data);
+      } catch (err) {
+        console.error('Error loading decisions:', err);
+      } finally {
+        setLoading(false);
+      }
+    };
     loadDecisions();
   }, [filter]);
 
-  const loadDecisions = async () => {
-    setLoading(true);
-    try {
-      const res = await axios.get(`${API}/decisions?my_queue=true&status=${filter}`);
-      setDecisions(res.data);
-    } catch (err) {
-      console.error('Error loading decisions:', err);
-    } finally {
-      setLoading(false);
-    }
-  };
+
 
   return (
     <Layout>

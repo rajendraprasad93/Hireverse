@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import axios from 'axios';
 import Login from './pages/Login';
@@ -8,7 +8,9 @@ import DecisionDetail from './pages/DecisionDetail';
 import MyDecisions from './pages/MyDecisions';
 import TeamDecisions from './pages/TeamDecisions';
 import AuditLog from './pages/AuditLog';
+import CandidateLanding from './pages/CandidateLanding';
 import CandidateStatus from './pages/CandidateStatus';
+import CandidateFeedback from './pages/CandidateFeedback';
 import '@/App.css';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
@@ -68,14 +70,21 @@ function App() {
     <AuthContext.Provider value={{ user, login, logout }}>
       <BrowserRouter>
         <Routes>
+          {/* Public Routes */}
           <Route path="/login" element={!user ? <Login /> : <Navigate to="/" />} />
-          <Route path="/candidate/:email" element={<CandidateStatus />} />
           
-          {/* Protected Routes */}
+          {/* Candidate Routes (Public) */}
+          <Route path="/candidate-portal" element={<CandidateLanding />} />
+          <Route path="/candidate/:email" element={<CandidateStatus />} />
+          <Route path="/candidate/:email/feedback" element={<CandidateFeedback />} />
+          
+          {/* Protected HR Routes */}
           <Route path="/" element={user ? <HRDashboard /> : <Navigate to="/login" />} />
           <Route path="/queue" element={user ? <MyQueue /> : <Navigate to="/login" />} />
           <Route path="/decision/:id" element={user ? <DecisionDetail /> : <Navigate to="/login" />} />
           <Route path="/my-decisions" element={user ? <MyDecisions /> : <Navigate to="/login" />} />
+          
+          {/* Admin Only Routes */}
           <Route path="/team-decisions" element={user?.role === 'ADMIN' ? <TeamDecisions /> : <Navigate to="/" />} />
           <Route path="/audit" element={user?.role === 'ADMIN' ? <AuditLog /> : <Navigate to="/" />} />
         </Routes>
@@ -86,5 +95,3 @@ function App() {
 
 export default App;
 export { API };
-
-import React from 'react';

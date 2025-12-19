@@ -10,21 +10,21 @@ export default function MyDecisions() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    const loadDecisions = async () => {
+      try {
+        const res = await axios.get(`${API}/decisions?my_queue=true`);
+        const myDecisions = res.data.filter(d => d.authorized_by === user.id);
+        setDecisions(myDecisions);
+      } catch (err) {
+        console.error('Error loading decisions:', err);
+      } finally {
+        setLoading(false);
+      }
+    };
     loadDecisions();
-  }, []);
+  }, [user.id]);
 
-  const loadDecisions = async () => {
-    try {
-      const res = await axios.get(`${API}/decisions?my_queue=true`);
-      // Filter only decisions authorized by current user
-      const myDecisions = res.data.filter(d => d.authorized_by === user.id);
-      setDecisions(myDecisions);
-    } catch (err) {
-      console.error('Error loading decisions:', err);
-    } finally {
-      setLoading(false);
-    }
-  };
+
 
   return (
     <Layout>
